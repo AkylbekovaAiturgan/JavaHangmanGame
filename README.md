@@ -2,7 +2,7 @@
 
 ![Game Image](images/hangman.jpeg)
 
-## Prepared By:
+## Prepared By: Akylbekova Aiturgan SCA-25A
 
 ## Contents
 - Presentation
@@ -13,7 +13,7 @@
 
 ### Presentation Link
 
-Click [here](https://docs.google.com/presentation/d/1F4aJF5y3-fd8UbX_ygyM4bhsx8LkwT2Sm0K5TrfqFmU/edit?usp=sharing) to open my presentation.
+Click [here]( ) to open my presentation.
 
 ### Video link
 
