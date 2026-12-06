@@ -119,3 +119,204 @@ public static void drawHearts(int lives) {
 - The `for` loop runs once for every life, so each life adds one heart to the text.
 - When the player loses a life, the loop runs one time less, and one heart disappears.
 - If `lives` is 0, the text `no hearts left` is shown.
+
+## Screenshots
+ 
+**The code in IntelliJ IDEA**
+ 
+![Code in IntelliJ](images/screenshot_code.png)
+ 
+**The game running in the Run window**
+ 
+![Game running](images/screenshot_run.png)
+ 
+### Tests
+ 
+I tested the game by playing two full games with the file `maze_runner.txt` (21 words loaded). The game also loaded `harry_potter.txt` (24 words) correctly.
+ 
+| # | What I tested | Input | Expected result | Result |
+|---|---|---|---|---|
+| 1 | Wrong letter | `n`, `t` | One heart is lost, the letter appears in `Wrong:` | Passed |
+| 2 | Correct letter | `g`, `y`, `f`, `r` | Letter is revealed, hearts stay the same, player gets another turn | Passed |
+| 3 | Numbers and symbols | `56`, `yhtg34`, `/.'`, `6`, `9` | Message `Wrong!!! Write letters!`, no heart is lost | Passed |
+| 4 | Whole word guess (right) | `gally` | `YOU WIN!` | Passed |
+| 5 | Repeated letter | `u`, `y` | Message `You already guessed`, no heart is lost | Passed |
+| 6 | Losing the game | wrong letters until 0 hearts | `no hearts left`, `GAME OVER!` and the word `frypan` is shown | Passed |
+| 7 | Play again | `y`, then `n` | New game starts, then final score and goodbye message | Passed |
+ 
+<details>
+<summary>Full console output of the test run (click to open)</summary>
+ 
+```
+================================
+       WELCOME TO HANGMAN!
+================================
+Guess the hidden word letter by letter.
+Good luck!
+ 
+What's your name: Aiturgan
+Hello, Aiturgan!
+ 
+Word file (for example harry_potter.txt): maze_runner.txt
+Loaded 21 words.
+ 
+--- New game! The word has 5 letters. ---
+Word:  _ _ _ _ _
+Wrong: -
+Lives: ♥ ♥ ♥ ♥ ♥ ♥
+Guess a letter (or the whole word): n
+Sorry, no 'n'. You lose a life.
+ 
+Word:  _ _ _ _ _
+Wrong: n
+Lives: ♥ ♥ ♥ ♥ ♥
+Guess a letter (or the whole word): 56
+Wrong!!! Write letters!
+ 
+Word:  _ _ _ _ _
+Wrong: n
+Lives: ♥ ♥ ♥ ♥ ♥
+Guess a letter (or the whole word): yhtg34
+Wrong!!! Write letters!
+ 
+Word:  _ _ _ _ _
+Wrong: n
+Lives: ♥ ♥ ♥ ♥ ♥
+Guess a letter (or the whole word): /.'
+Wrong!!! Write letters!
+ 
+Word:  _ _ _ _ _
+Wrong: n
+Lives: ♥ ♥ ♥ ♥ ♥
+Guess a letter (or the whole word): t
+Sorry, no 't'. You lose a life.
+ 
+Word:  _ _ _ _ _
+Wrong: n t
+Lives: ♥ ♥ ♥ ♥
+Guess a letter (or the whole word): g
+Correct! 'g' appears 1 time(s). Take another turn.
+ 
+Word:  g _ _ _ _
+Wrong: n t
+Lives: ♥ ♥ ♥ ♥
+Guess a letter (or the whole word): gally
+ 
+Word:  g a l l y
+Wrong: n t
+Lives: ♥ ♥ ♥ ♥
+YOU WIN! The word was "gally".
+Score: 1 win(s) in 1 game(s).
+Play again? (y/n): y
+ 
+--- New game! The word has 6 letters. ---
+Word:  _ _ _ _ _ _
+Wrong: -
+Lives: ♥ ♥ ♥ ♥ ♥ ♥
+Guess a letter (or the whole word): k
+Sorry, no 'k'. You lose a life.
+ 
+Word:  _ _ _ _ _ _
+Wrong: k
+Lives: ♥ ♥ ♥ ♥ ♥
+Guess a letter (or the whole word): i
+Sorry, no 'i'. You lose a life.
+ 
+Word:  _ _ _ _ _ _
+Wrong: i k
+Lives: ♥ ♥ ♥ ♥
+Guess a letter (or the whole word): u
+Sorry, no 'u'. You lose a life.
+ 
+Word:  _ _ _ _ _ _
+Wrong: i k u
+Lives: ♥ ♥ ♥
+Guess a letter (or the whole word): y
+Correct! 'y' appears 1 time(s). Take another turn.
+ 
+Word:  _ _ y _ _ _
+Wrong: i k u
+Lives: ♥ ♥ ♥
+Guess a letter (or the whole word): 6
+Wrong!!! Write letters!
+ 
+Word:  _ _ y _ _ _
+Wrong: i k u
+Lives: ♥ ♥ ♥
+Guess a letter (or the whole word): f
+Correct! 'f' appears 1 time(s). Take another turn.
+ 
+Word:  f _ y _ _ _
+Wrong: i k u
+Lives: ♥ ♥ ♥
+Guess a letter (or the whole word): l
+Sorry, no 'l'. You lose a life.
+ 
+Word:  f _ y _ _ _
+Wrong: i k l u
+Lives: ♥ ♥
+Guess a letter (or the whole word): 9
+Wrong!!! Write letters!
+ 
+Word:  f _ y _ _ _
+Wrong: i k l u
+Lives: ♥ ♥
+Guess a letter (or the whole word): u
+You already guessed 'u'. Try another.
+ 
+Word:  f _ y _ _ _
+Wrong: i k l u
+Lives: ♥ ♥
+Guess a letter (or the whole word): y
+You already guessed 'y'. Try another.
+ 
+Word:  f _ y _ _ _
+Wrong: i k l u
+Lives: ♥ ♥
+Guess a letter (or the whole word): t
+Sorry, no 't'. You lose a life.
+ 
+Word:  f _ y _ _ _
+Wrong: i k l t u
+Lives: ♥
+Guess a letter (or the whole word): r
+Correct! 'r' appears 1 time(s). Take another turn.
+ 
+Word:  f r y _ _ _
+Wrong: i k l t u
+Lives: ♥
+Guess a letter (or the whole word): d
+Sorry, no 'd'. You lose a life.
+ 
+Word:  f r y _ _ _
+Wrong: d i k l t u
+Lives: no hearts left
+GAME OVER! The word was "frypan".
+Score: 1 win(s) in 2 game(s).
+Play again? (y/n): n
+ 
+Thanks for playing, Aiturgan! Goodbye.
+ 
+Process finished with exit code 0
+```
+ 
+</details>
+ 
+### Conclusion
+ 
+In this project I made a Hangman game in Java where the player guesses the first names of characters from famous movies and books. The game reads words from a text file, chooses a random word, shows lives as hearts, and works with single letters and with whole-word guesses.
+ 
+**What I learned**
+- How to split a program into small functions, where each function does one job.
+- How to use arrays (`boolean[26]`), strings and `char` to track guessed letters.
+- New things for me: reading a file with `Scanner` and `File`, `try / catch`, `ArrayList` and `Random`.
+ 
+**Challenges**
+- Remembering which letters were already guessed. I solved it with a `boolean` array where every letter has its own cell.
+- Wrong input (numbers, symbols, a missing file). The game now shows a message and keeps working instead of crashing.
+ 
+**Ideas for the future**
+- Difficulty levels and a hint option.
+- A high-score table saved to a file.
+- More word lists, such as games, music or cities.
+ 
